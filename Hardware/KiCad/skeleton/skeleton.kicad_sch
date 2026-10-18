@@ -2381,10 +2381,12 @@
 	)
 	(text "MyoBand Skeleton Schematic"
 		(exclude_from_sim no)
-		(at 200.66 189.484 0)
+		(at 207.772 189.738 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.905 1.905)
+				(thickness 0.381)
+				(bold yes)
 			)
 		)
 		(uuid "d13a9495-afd3-4aec-80ce-f2cec76cf766")
@@ -2398,6 +2400,17 @@
 			)
 		)
 		(uuid "d307b9f9-db28-4d34-a6d6-faac84a60866")
+	)
+	(text "This is the first PCB schematic of the hardware system and shows the conceptual pipeline of the physical\npart of MyoBand. The input signals (from the electrodes) are filtered from very-high frequency noise\n(>1MHz), fed into differential (instrumentation) amplifiers, again filtered for signals uncharacteristic\nof muscles (<10Hz or >500Hz) and passed as inputs to the microcontroller unit.\n\nAuthors: Nikola D. Lilov, Viktor M. Atanasov, Yan R. Genev, Stanislav K. Yankov"
+		(exclude_from_sim no)
+		(at 178.562 173.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e2120d3b-8141-4b35-a708-5514b0918a32")
 	)
 	(junction
 		(at 67.31 110.49)
@@ -3771,7 +3784,7 @@
 			(uuid "f7f179ec-2e01-445e-a07e-22ab655255ea")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "U1")
 					(unit 1)
@@ -3850,90 +3863,9 @@
 			(uuid "ea657ba2-a19c-4e98-a6ce-dba89ba03a32")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR025")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 116.84 115.57 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0467c319-2afc-456d-96cb-d05d4c08f0b7")
-		(property "Reference" "C_highpass_3"
-			(at 116.84 107.95 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0.1u"
-			(at 116.84 110.49 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 120.65 114.6048 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 116.84 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 116.84 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a95d2001-fa39-4eeb-a8dc-4bc6a765e725")
-		)
-		(pin "2"
-			(uuid "a7619dc9-4dca-4238-af18-ed3e27200963")
-		)
-		(instances
-			(project "attempt1"
-				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
-					(reference "C_highpass_3")
 					(unit 1)
 				)
 			)
@@ -4029,7 +3961,7 @@
 			(uuid "a3a8a31c-cec1-4342-8dad-dfde0029b014")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "U2")
 					(unit 1)
@@ -4111,7 +4043,7 @@
 			(uuid "c32e1a8d-b2c9-4ced-9a27-95c5808c3055")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowpass_2")
 					(unit 1)
@@ -4193,7 +4125,7 @@
 			(uuid "8b5eef55-ba2c-4a33-8640-5d88746baef7")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowH1")
 					(unit 1)
@@ -4271,7 +4203,7 @@
 			(uuid "bed24444-b781-42d7-844f-0f6a7b6232bf")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR027")
 					(unit 1)
@@ -4351,7 +4283,7 @@
 			(uuid "409a4085-eca3-4b98-b776-5b87c886df8d")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowL3")
 					(unit 1)
@@ -4431,7 +4363,7 @@
 			(uuid "98089ff5-99ed-4582-897c-4d7c05298bf1")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowpass_4")
 					(unit 1)
@@ -4510,7 +4442,7 @@
 			(uuid "3e625477-6ae5-4935-9adf-bbba119729b7")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR014")
 					(unit 1)
@@ -4592,7 +4524,7 @@
 			(uuid "7bc300bd-28b4-4bc4-8e3a-98f30ee258aa")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "Rg4")
 					(unit 1)
@@ -4670,7 +4602,7 @@
 			(uuid "56bc6dfb-479d-432b-ba6a-6ef8b95ed4e8")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR019")
 					(unit 1)
@@ -4748,7 +4680,7 @@
 			(uuid "a5b65b80-4098-4606-90e6-4a88e6862f1a")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR08")
 					(unit 1)
@@ -4827,7 +4759,7 @@
 			(uuid "a05ab12c-7fb4-42aa-98e3-c30878701069")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR036")
 					(unit 1)
@@ -4909,7 +4841,7 @@
 			(uuid "94ff7c14-8967-4bd6-a54b-cd48be8cd2a2")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_highpass_1")
 					(unit 1)
@@ -4987,7 +4919,7 @@
 			(uuid "cc5dd58e-3804-4e80-b274-414c689ff54d")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR023")
 					(unit 1)
@@ -5069,7 +5001,7 @@
 			(uuid "5b29bbb1-f59e-46cc-a42f-992b769bef72")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_highpass_3")
 					(unit 1)
@@ -5148,7 +5080,7 @@
 			(uuid "feedb333-df9e-4e93-9389-9b1e6045cff0")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR032")
 					(unit 1)
@@ -5227,7 +5159,7 @@
 			(uuid "fae7c4d8-be0b-45d5-a7fa-35d53d80a911")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR024")
 					(unit 1)
@@ -5309,7 +5241,7 @@
 			(uuid "68006374-2f6e-4503-9c17-87eaeb86b045")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowH2")
 					(unit 1)
@@ -5392,7 +5324,7 @@
 			(uuid "09d94aa2-71d0-48b1-9790-af7e0191d530")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowL4")
 					(unit 1)
@@ -5472,7 +5404,7 @@
 			(uuid "b63faaf9-7510-47a5-b3ca-eefbe2bcb958")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_safety")
 					(unit 1)
@@ -5551,7 +5483,7 @@
 			(uuid "34dc0b9c-aadd-4091-9940-4fbcfed91825")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowH3")
 					(unit 1)
@@ -5633,7 +5565,7 @@
 			(uuid "44fae73d-b146-4e2b-9afb-8923b5fd4940")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowpass_4")
 					(unit 1)
@@ -5712,7 +5644,7 @@
 			(uuid "d6cbcddc-5a79-4137-83ba-c2c59ff679c5")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR020")
 					(unit 1)
@@ -5790,7 +5722,7 @@
 			(uuid "1b1f77ff-93f2-4c33-ad8e-88e135f980c8")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR029")
 					(unit 1)
@@ -5868,7 +5800,7 @@
 			(uuid "e993cc89-49fd-4c0d-9993-07831a088a89")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR018")
 					(unit 1)
@@ -5947,7 +5879,7 @@
 			(uuid "cf84c667-3135-4fc8-be4e-ff8cb2700c8e")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowH2")
 					(unit 1)
@@ -6025,7 +5957,7 @@
 			(uuid "9af206f7-ddf2-4bef-90e7-68f3e129623f")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR012")
 					(unit 1)
@@ -6108,7 +6040,7 @@
 			(uuid "8364509d-aa3f-4852-bc65-b4aac728bca3")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowL2")
 					(unit 1)
@@ -6190,7 +6122,7 @@
 			(uuid "6f1cccf8-a062-4ffd-b67d-81cdaf566a82")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "Rg2")
 					(unit 1)
@@ -6269,7 +6201,7 @@
 			(uuid "f4389343-bad3-4c6b-a6e6-d946df9d17f4")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowH1")
 					(unit 1)
@@ -6347,7 +6279,7 @@
 			(uuid "ee762bdf-af13-48b6-9f14-9e227eb7a893")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR01")
 					(unit 1)
@@ -6427,7 +6359,7 @@
 			(uuid "53ce2059-4d52-4a04-89b5-dfb0c2160b98")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowL2")
 					(unit 1)
@@ -6505,7 +6437,7 @@
 			(uuid "5d185a5e-b893-4410-90a0-84212ffa7bf9")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR03")
 					(unit 1)
@@ -6583,7 +6515,7 @@
 			(uuid "e9949832-12c1-4add-9ed5-2897d56128a7")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR05")
 					(unit 1)
@@ -6663,7 +6595,7 @@
 			(uuid "b664dfb5-4df7-44eb-9f28-3cd875165d52")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_highpass_1")
 					(unit 1)
@@ -6741,7 +6673,7 @@
 			(uuid "f588f6b0-f2cc-4747-aff1-254618bab0f0")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR016")
 					(unit 1)
@@ -6823,90 +6755,9 @@
 			(uuid "421b6c13-e8af-42b8-8b1f-a7ffeca70ff7")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowpass_3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 116.84 152.4 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6fb28b47-ec93-45d4-b058-2fcab2845c10")
-		(property "Reference" "C_highpass_4"
-			(at 116.84 144.78 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0.1u"
-			(at 116.84 147.32 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 120.65 151.4348 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 116.84 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 116.84 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "304f7ca6-f67a-4f1f-8447-8e1ddee99122")
-		)
-		(pin "2"
-			(uuid "b56f44f4-a1b3-413f-80f3-4b9e2991676d")
-		)
-		(instances
-			(project "attempt1"
-				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
-					(reference "C_highpass_4")
 					(unit 1)
 				)
 			)
@@ -6984,7 +6835,7 @@
 			(uuid "ec0719aa-d2d1-4975-8233-d8a869285245")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_halver1")
 					(unit 1)
@@ -7082,7 +6933,7 @@
 			(uuid "4efa63c6-f1bb-42f8-9205-6b883775ded1")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "U4")
 					(unit 1)
@@ -7160,7 +7011,7 @@
 			(uuid "a5cccef4-47cf-4a88-86ad-45150e8a4daa")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR06")
 					(unit 1)
@@ -7238,7 +7089,7 @@
 			(uuid "c704f156-5f94-4a4e-9f41-8e2ac0694d11")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR031")
 					(unit 1)
@@ -7320,7 +7171,7 @@
 			(uuid "4f6abcad-c9e5-4296-898b-e4bd865a8129")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowpass_1")
 					(unit 1)
@@ -7399,7 +7250,7 @@
 			(uuid "cb97e5b7-82aa-432d-af9f-45c230a8262d")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR017")
 					(unit 1)
@@ -7482,9 +7333,89 @@
 			(uuid "8b8cca13-4906-4b94-b4d2-108a39e79407")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowL3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 116.84 152.4 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9215a0d2-d17b-4258-a927-08f1397e2696")
+		(property "Reference" "C_highpass_4"
+			(at 116.84 144.78 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 116.84 147.32 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 151.4348 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 116.84 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "64674d09-315b-4d82-9835-e0913ed7e60c")
+		)
+		(pin "2"
+			(uuid "17c2583f-993d-4631-ab02-56c7092ed828")
+		)
+		(instances
+			(project "skeleton"
+				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
+					(reference "C_highpass_4")
 					(unit 1)
 				)
 			)
@@ -7560,7 +7491,7 @@
 			(uuid "da83d3f8-9b7a-4806-af4a-5a2acc3700dd")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR02")
 					(unit 1)
@@ -7642,7 +7573,7 @@
 			(uuid "254b4138-0c31-47c6-8990-fe1f49c1b9d6")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowH3")
 					(unit 1)
@@ -7721,7 +7652,7 @@
 			(uuid "e4e66b6a-ea1d-4575-9d55-45eccedc4427")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR028")
 					(unit 1)
@@ -7803,7 +7734,7 @@
 			(uuid "6cf68921-674d-474d-9b0e-8a38acf67287")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_highpass_4")
 					(unit 1)
@@ -7881,7 +7812,7 @@
 			(uuid "269da7e3-c254-40aa-9e10-1e5eb68d1b01")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR035")
 					(unit 1)
@@ -7963,7 +7894,7 @@
 			(uuid "73d7223f-6dab-40a6-b9aa-419a14b50bcc")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowH4")
 					(unit 1)
@@ -8045,7 +7976,7 @@
 			(uuid "6a87b8de-52a2-4dee-a0d5-a60ab9d338c2")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "Rg1")
 					(unit 1)
@@ -8125,7 +8056,7 @@
 			(uuid "096de650-d3d6-4e3b-b6e6-b1ac071dd120")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_highpass_2")
 					(unit 1)
@@ -8203,7 +8134,7 @@
 			(uuid "1a8595dc-b08b-49c2-a11b-133ee253fdfe")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR011")
 					(unit 1)
@@ -8286,7 +8217,7 @@
 			(uuid "4f8975e6-6d70-4fe7-8260-1ad92152c0e8")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "C_lowL1")
 					(unit 1)
@@ -8368,7 +8299,7 @@
 			(uuid "fe91251f-464e-403d-a6f1-edccfaae2a30")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_highpass_2")
 					(unit 1)
@@ -8447,7 +8378,7 @@
 			(uuid "4924977b-bdf3-4737-8f5c-3fa657177899")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR022")
 					(unit 1)
@@ -8545,7 +8476,7 @@
 			(uuid "a16d7959-0bcf-4c41-8b51-8bf03c720697")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "U3")
 					(unit 1)
@@ -8625,7 +8556,7 @@
 			(uuid "ca3cc0ff-cda9-4a91-8b3e-78870b96a7bd")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowpass_1")
 					(unit 1)
@@ -8707,9 +8638,89 @@
 			(uuid "a25dc9cf-3ec9-495c-8fce-5b9bf3d74f44")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "Rg3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 116.84 115.57 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d47d5346-59f6-4137-80a5-898ab966a876")
+		(property "Reference" "C_highpass_3"
+			(at 116.84 107.95 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 116.84 110.49 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 114.6048 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 116.84 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5276796e-2777-455f-932e-fa01492af6e5")
+		)
+		(pin "2"
+			(uuid "b7172da1-9f2d-496d-ab62-8c999936b1c5")
+		)
+		(instances
+			(project "skeleton"
+				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
+					(reference "C_highpass_3")
 					(unit 1)
 				)
 			)
@@ -8787,7 +8798,7 @@
 			(uuid "0a056310-2aee-4053-aba3-61112d57ccfc")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_halver2")
 					(unit 1)
@@ -8865,7 +8876,7 @@
 			(uuid "a9bd644a-5450-4f4c-9754-dd734c28447c")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR07")
 					(unit 1)
@@ -8943,7 +8954,7 @@
 			(uuid "6b18e4c0-8d40-4be5-8e6f-b47721b52d5c")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR033")
 					(unit 1)
@@ -9021,7 +9032,7 @@
 			(uuid "774f3515-8a22-4a9b-9742-2ca85c894a32")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR015")
 					(unit 1)
@@ -9100,7 +9111,7 @@
 			(uuid "d0b9af7b-77d3-4636-b419-a28a1a9ae267")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowH4")
 					(unit 1)
@@ -9179,7 +9190,7 @@
 			(uuid "57285c64-8d75-4289-afaa-ae6ce8770b9c")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR026")
 					(unit 1)
@@ -9259,7 +9270,7 @@
 			(uuid "2bb67ca5-0046-47fe-81c0-8880c82f8f07")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowpass_2")
 					(unit 1)
@@ -9339,7 +9350,7 @@
 			(uuid "09def44f-9ea2-4757-b261-43627ea8c064")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowpass_3")
 					(unit 1)
@@ -9419,7 +9430,7 @@
 			(uuid "c1b2c1b7-5cbe-4e2c-90fa-d99feb137280")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowL4")
 					(unit 1)
@@ -9499,7 +9510,7 @@
 			(uuid "67885fad-c9ef-4121-9105-b61fac79ffd9")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "R_lowL1")
 					(unit 1)
@@ -9797,7 +9808,7 @@
 			(uuid "16f696db-d5f7-4a87-893b-ebf09d6c1c50")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "U5")
 					(unit 1)
@@ -9876,7 +9887,7 @@
 			(uuid "7e8b1897-3978-4491-a93e-a88c79b83f60")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR034")
 					(unit 1)
@@ -9955,7 +9966,7 @@
 			(uuid "31735f69-2832-417f-8ccc-63734ab643ce")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR030")
 					(unit 1)
@@ -10033,7 +10044,7 @@
 			(uuid "c7918977-2a5c-4df5-9f04-b392cf2a6f30")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR04")
 					(unit 1)
@@ -10111,7 +10122,7 @@
 			(uuid "b90fc142-811f-4068-8175-cf577c28f8df")
 		)
 		(instances
-			(project "attempt1"
+			(project "skeleton"
 				(path "/bbf6d537-c56d-43ac-bc4c-6ab6caf0445a"
 					(reference "#PWR021")
 					(unit 1)
