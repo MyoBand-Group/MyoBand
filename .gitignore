@@ -11,9 +11,12 @@
 *.hpp
 *.json
 
+*.history
+
 # Ignore temporary files/folders used for testing:
 temp*
 *TODO*
+skip*
 
 # Ignore already compiled code:
 *.exe
