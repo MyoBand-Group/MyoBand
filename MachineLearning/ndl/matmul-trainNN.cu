@@ -415,7 +415,7 @@ void layer_to_device_shell(layer &d, const layer &host_layer, std::size_t value_
 }
 void NN_to_device(d_NN &d_net, const NN &host_net, const int &D, const std::size_t &batch_size)
 {
-    d_net.shells = (NN)malloc((D + 3) * sizeof(layer));
+    d_net.shells = (NN)malloc((D + 2) * sizeof(layer));
     for (int i = 0; i <= D + 2; i++)
     {
         std::size_t value_count = batch_size * host_net[i].size();
@@ -575,7 +575,7 @@ cudaError_t forward_propagate(d_NN &d_net, NN &net, const int &D, const float *t
         activation<<<(net[l].size() + SAMPLES - 1) / SAMPLES, SAMPLES>>>(d_net.shells[l].value, d_net.shells[l].size() * batch_size);
     }
 
-    softmax<<<dim3((batch_size + SAMPLES - 1) / SAMPLES), SAMPLES>>>(d_net.shells[D + 1].value, d_net.shells[D + 2].value, net[D + 2].size(), batch_size);
+    softmax<<<dim3((batch_size + SAMPLES - 1) / SAMPLES, net[D + 2].size()), SAMPLES>>>(d_net.shells[D + 1].value, d_net.shells[D + 2].value, net[D + 2].size(), batch_size);
 
     return cudaGetLastError();
 }
@@ -909,19 +909,6 @@ void get_inference_data(std::ifstream &inference_file, const int &inference_size
     inference_file.seekg(0);
 }
 
-void shuffle_data(float *data_in, float *data_out, const std::size_t &data_size, const std::size_t &input_size, const std::size_t &output_size, std::mt19937 &gen)
-{
-    for (std::size_t sample = data_size; sample > 1; sample--)
-    {
-        std::uniform_int_distribution<std::size_t> select_sample(0, sample - 1);
-        const std::size_t other = select_sample(gen);
-        for (std::size_t feature = 0; feature < input_size; feature++)
-            std::swap(data_in[feature * data_size + sample - 1], data_in[feature * data_size + other]);
-        for (std::size_t output = 0; output < output_size; output++)
-            std::swap(data_out[output * data_size + sample - 1], data_out[output * data_size + other]);
-    }
-}
-
 void split_data(const float *data_in, const float *data_out, const std::size_t &total_size, float *&training_in, float *&training_out, std::size_t &training_size, float *&testing_in, float *&testing_out, std::size_t &testing_size, const std::size_t &batch_size, const std::size_t &input_size, const std::size_t &output_size, const float &part_testing = 0.2f)
 {
     testing_size = total_size * part_testing;
@@ -961,13 +948,7 @@ void load_network(NN &net, int &D, int &N, std::size_t &input_size, std::size_t 
     in >> N;
     in >> input_size;
     in >> output_size;
-    if (LR == -0.7734f)
-        in >> LR;
-    else
-    {
-        float temp;
-        in >> temp;
-    }
+    in >> LR;
 
     if (D <= 0)
     {
@@ -975,7 +956,7 @@ void load_network(NN &net, int &D, int &N, std::size_t &input_size, std::size_t 
         exit(-1);
     }
 
-    CC(cudaMallocHost(&net, (D + 3) * sizeof(layer)));
+    CC(cudaMallocHost(&net, (D + 2) * sizeof(layer)));
     std::string *lines = new std::string[std::max((std::size_t)N, std::max(input_size, output_size))];
 
     for (int i = 0; i < input_size; i++)
@@ -997,7 +978,7 @@ void load_network(NN &net, int &D, int &N, std::size_t &input_size, std::size_t 
         std::getline(load_file, lines[i]);
     new (&net[D + 1]) layer(output_size, 0, lines, batch_size); // Output layer
 
-    new (&net[D + 2]) layer(output_size, batch_size); // Post-softmax output layer
+    new (&net[D + 2]) layer(output_size, batch_size); // NN[D+2]  -  post-softmax output layer
 
     std::cout << "Network structure: " << D << " hidden layers, " << N << " nodes per layer.  |  " << input_size << " input nodes, " << output_size << " output nodes.  |  Saved LR: " << LR << "\n\n";
 }
@@ -1042,12 +1023,10 @@ int main(int argc, char **argv)
         analyzeDataFile(data_file, input_size, output_size, data_size);
         get_training_data(data_file, data_size, data_in, data_out, input_size, output_size);
         if (batch_size == (std::size_t)-1)
-            batch_size = std::min(data_size * (1.0f - part_testing) / 4.0f, (float)SAMPLES);
+            batch_size = data_size * (1.0f - part_testing) / 4;
         if (!(batch_size > 0 && batch_size <= data_size * (1.0f - part_testing)))
             batch_size = data_size * (1.0f - part_testing);
     }
-    else
-        batch_size = SAMPLES;
 
     NN net;
 
@@ -1083,7 +1062,7 @@ int main(int argc, char **argv)
     }
 
     if (LR == -0.7734f) // If uninitialized
-        LR = 1e-3f;
+        LR = 0.1f / D;  // Both build_NN and load_network ensure that D>0
 
     d_NN d_net;
     NN_to_device(d_net, net, D, batch_size);
@@ -1094,7 +1073,7 @@ int main(int argc, char **argv)
     // Train the NN on data from data file
     if (data_file.is_open())
     {
-        shuffle_data(data_in, data_out, data_size, input_size, output_size, RNG); // Comment to keep the data in the order it was in the file.
+        // std::shuffle(data.begin(), data.end(), RNG);  // Commented to keep the testing set consistent between attempts. Uncomment to enable better initial randomization.
         split_data(data_in, data_out, data_size, training_in, training_out, training_size, testing_in, testing_out, testing_size, batch_size, input_size, output_size, part_testing);
 
         std::cout << std::setprecision(4) << std::scientific;
@@ -1119,7 +1098,6 @@ int main(int argc, char **argv)
         if (!output_file.is_open())
             output_file.open("out.txt");
 
-        output_file << std::setprecision(5) << std::fixed;
         inference(d_net, net, D, N, inferencing_in, inferencing_size, batch_size, input_size, output_file);
     }
     else
@@ -1142,7 +1120,7 @@ int main(int argc, char **argv)
 
     if (CUDA_errorlog.is_open())
     {
-        std::cerr << "\nCUDA errors occurred: details were saved to CUDA_errorlog.txt...\n";
+        std::cerr << "\nCUDA errors occurred; details were saved to CUDA_errorlog.txt...\n";
         CUDA_errorlog.close();
     }
 
