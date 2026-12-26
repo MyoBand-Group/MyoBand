@@ -1,0 +1,511 @@
+{
+  "wave_type": "sine",
+  "parameters": {
+    "frequency_hz": 2.0,
+    "amplitude": 1.0,
+    "phase_rad": 0.0,
+    "sample_count": 100
+  },
+  "samples": [
+    {
+      "index": 0,
+      "t": 0.0,
+      "amplitude": 0.0
+    },
+    {
+      "index": 1,
+      "t": 0.01,
+      "amplitude": 0.125333
+    },
+    {
+      "index": 2,
+      "t": 0.02,
+      "amplitude": 0.24869
+    },
+    {
+      "index": 3,
+      "t": 0.03,
+      "amplitude": 0.368125
+    },
+    {
+      "index": 4,
+      "t": 0.04,
+      "amplitude": 0.481754
+    },
+    {
+      "index": 5,
+      "t": 0.05,
+      "amplitude": 0.587785
+    },
+    {
+      "index": 6,
+      "t": 0.06,
+      "amplitude": 0.684547
+    },
+    {
+      "index": 7,
+      "t": 0.07,
+      "amplitude": 0.770513
+    },
+    {
+      "index": 8,
+      "t": 0.08,
+      "amplitude": 0.844328
+    },
+    {
+      "index": 9,
+      "t": 0.09,
+      "amplitude": 0.904827
+    },
+    {
+      "index": 10,
+      "t": 0.1,
+      "amplitude": 0.951057
+    },
+    {
+      "index": 11,
+      "t": 0.11,
+      "amplitude": 0.982287
+    },
+    {
+      "index": 12,
+      "t": 0.12,
+      "amplitude": 0.998027
+    },
+    {
+      "index": 13,
+      "t": 0.13,
+      "amplitude": 0.998027
+    },
+    {
+      "index": 14,
+      "t": 0.14,
+      "amplitude": 0.982287
+    },
+    {
+      "index": 15,
+      "t": 0.15,
+      "amplitude": 0.951057
+    },
+    {
+      "index": 16,
+      "t": 0.16,
+      "amplitude": 0.904827
+    },
+    {
+      "index": 17,
+      "t": 0.17,
+      "amplitude": 0.844328
+    },
+    {
+      "index": 18,
+      "t": 0.18,
+      "amplitude": 0.770513
+    },
+    {
+      "index": 19,
+      "t": 0.19,
+      "amplitude": 0.684547
+    },
+    {
+      "index": 20,
+      "t": 0.2,
+      "amplitude": 0.587785
+    },
+    {
+      "index": 21,
+      "t": 0.21,
+      "amplitude": 0.481754
+    },
+    {
+      "index": 22,
+      "t": 0.22,
+      "amplitude": 0.368125
+    },
+    {
+      "index": 23,
+      "t": 0.23,
+      "amplitude": 0.24869
+    },
+    {
+      "index": 24,
+      "t": 0.24,
+      "amplitude": 0.125333
+    },
+    {
+      "index": 25,
+      "t": 0.25,
+      "amplitude": 0.0
+    },
+    {
+      "index": 26,
+      "t": 0.26,
+      "amplitude": -0.125333
+    },
+    {
+      "index": 27,
+      "t": 0.27,
+      "amplitude": -0.24869
+    },
+    {
+      "index": 28,
+      "t": 0.28,
+      "amplitude": -0.368125
+    },
+    {
+      "index": 29,
+      "t": 0.29,
+      "amplitude": -0.481754
+    },
+    {
+      "index": 30,
+      "t": 0.3,
+      "amplitude": -0.587785
+    },
+    {
+      "index": 31,
+      "t": 0.31,
+      "amplitude": -0.684547
+    },
+    {
+      "index": 32,
+      "t": 0.32,
+      "amplitude": -0.770513
+    },
+    {
+      "index": 33,
+      "t": 0.33,
+      "amplitude": -0.844328
+    },
+    {
+      "index": 34,
+      "t": 0.34,
+      "amplitude": -0.904827
+    },
+    {
+      "index": 35,
+      "t": 0.35,
+      "amplitude": -0.951057
+    },
+    {
+      "index": 36,
+      "t": 0.36,
+      "amplitude": -0.982287
+    },
+    {
+      "index": 37,
+      "t": 0.37,
+      "amplitude": -0.998027
+    },
+    {
+      "index": 38,
+      "t": 0.38,
+      "amplitude": -0.998027
+    },
+    {
+      "index": 39,
+      "t": 0.39,
+      "amplitude": -0.982287
+    },
+    {
+      "index": 40,
+      "t": 0.4,
+      "amplitude": -0.951057
+    },
+    {
+      "index": 41,
+      "t": 0.41,
+      "amplitude": -0.904827
+    },
+    {
+      "index": 42,
+      "t": 0.42,
+      "amplitude": -0.844328
+    },
+    {
+      "index": 43,
+      "t": 0.43,
+      "amplitude": -0.770513
+    },
+    {
+      "index": 44,
+      "t": 0.44,
+      "amplitude": -0.684547
+    },
+    {
+      "index": 45,
+      "t": 0.45,
+      "amplitude": -0.587785
+    },
+    {
+      "index": 46,
+      "t": 0.46,
+      "amplitude": -0.481754
+    },
+    {
+      "index": 47,
+      "t": 0.47,
+      "amplitude": -0.368125
+    },
+    {
+      "index": 48,
+      "t": 0.48,
+      "amplitude": -0.24869
+    },
+    {
+      "index": 49,
+      "t": 0.49,
+      "amplitude": -0.125333
+    },
+    {
+      "index": 50,
+      "t": 0.5,
+      "amplitude": -0.0
+    },
+    {
+      "index": 51,
+      "t": 0.51,
+      "amplitude": 0.125333
+    },
+    {
+      "index": 52,
+      "t": 0.52,
+      "amplitude": 0.24869
+    },
+    {
+      "index": 53,
+      "t": 0.53,
+      "amplitude": 0.368125
+    },
+    {
+      "index": 54,
+      "t": 0.54,
+      "amplitude": 0.481754
+    },
+    {
+      "index": 55,
+      "t": 0.55,
+      "amplitude": 0.587785
+    },
+    {
+      "index": 56,
+      "t": 0.56,
+      "amplitude": 0.684547
+    },
+    {
+      "index": 57,
+      "t": 0.57,
+      "amplitude": 0.770513
+    },
+    {
+      "index": 58,
+      "t": 0.58,
+      "amplitude": 0.844328
+    },
+    {
+      "index": 59,
+      "t": 0.59,
+      "amplitude": 0.904827
+    },
+    {
+      "index": 60,
+      "t": 0.6,
+      "amplitude": 0.951057
+    },
+    {
+      "index": 61,
+      "t": 0.61,
+      "amplitude": 0.982287
+    },
+    {
+      "index": 62,
+      "t": 0.62,
+      "amplitude": 0.998027
+    },
+    {
+      "index": 63,
+      "t": 0.63,
+      "amplitude": 0.998027
+    },
+    {
+      "index": 64,
+      "t": 0.64,
+      "amplitude": 0.982287
+    },
+    {
+      "index": 65,
+      "t": 0.65,
+      "amplitude": 0.951057
+    },
+    {
+      "index": 66,
+      "t": 0.66,
+      "amplitude": 0.904827
+    },
+    {
+      "index": 67,
+      "t": 0.67,
+      "amplitude": 0.844328
+    },
+    {
+      "index": 68,
+      "t": 0.68,
+      "amplitude": 0.770513
+    },
+    {
+      "index": 69,
+      "t": 0.69,
+      "amplitude": 0.684547
+    },
+    {
+      "index": 70,
+      "t": 0.7,
+      "amplitude": 0.587785
+    },
+    {
+      "index": 71,
+      "t": 0.71,
+      "amplitude": 0.481754
+    },
+    {
+      "index": 72,
+      "t": 0.72,
+      "amplitude": 0.368125
+    },
+    {
+      "index": 73,
+      "t": 0.73,
+      "amplitude": 0.24869
+    },
+    {
+      "index": 74,
+      "t": 0.74,
+      "amplitude": 0.125333
+    },
+    {
+      "index": 75,
+      "t": 0.75,
+      "amplitude": 0.0
+    },
+    {
+      "index": 76,
+      "t": 0.76,
+      "amplitude": -0.125333
+    },
+    {
+      "index": 77,
+      "t": 0.77,
+      "amplitude": -0.24869
+    },
+    {
+      "index": 78,
+      "t": 0.78,
+      "amplitude": -0.368125
+    },
+    {
+      "index": 79,
+      "t": 0.79,
+      "amplitude": -0.481754
+    },
+    {
+      "index": 80,
+      "t": 0.8,
+      "amplitude": -0.587785
+    },
+    {
+      "index": 81,
+      "t": 0.81,
+      "amplitude": -0.684547
+    },
+    {
+      "index": 82,
+      "t": 0.82,
+      "amplitude": -0.770513
+    },
+    {
+      "index": 83,
+      "t": 0.83,
+      "amplitude": -0.844328
+    },
+    {
+      "index": 84,
+      "t": 0.84,
+      "amplitude": -0.904827
+    },
+    {
+      "index": 85,
+      "t": 0.85,
+      "amplitude": -0.951057
+    },
+    {
+      "index": 86,
+      "t": 0.86,
+      "amplitude": -0.982287
+    },
+    {
+      "index": 87,
+      "t": 0.87,
+      "amplitude": -0.998027
+    },
+    {
+      "index": 88,
+      "t": 0.88,
+      "amplitude": -0.998027
+    },
+    {
+      "index": 89,
+      "t": 0.89,
+      "amplitude": -0.982287
+    },
+    {
+      "index": 90,
+      "t": 0.9,
+      "amplitude": -0.951057
+    },
+    {
+      "index": 91,
+      "t": 0.91,
+      "amplitude": -0.904827
+    },
+    {
+      "index": 92,
+      "t": 0.92,
+      "amplitude": -0.844328
+    },
+    {
+      "index": 93,
+      "t": 0.93,
+      "amplitude": -0.770513
+    },
+    {
+      "index": 94,
+      "t": 0.94,
+      "amplitude": -0.684547
+    },
+    {
+      "index": 95,
+      "t": 0.95,
+      "amplitude": -0.587785
+    },
+    {
+      "index": 96,
+      "t": 0.96,
+      "amplitude": -0.481754
+    },
+    {
+      "index": 97,
+      "t": 0.97,
+      "amplitude": -0.368125
+    },
+    {
+      "index": 98,
+      "t": 0.98,
+      "amplitude": -0.24869
+    },
+    {
+      "index": 99,
+      "t": 0.99,
+      "amplitude": -0.125333
+    }
+  ]
+}
