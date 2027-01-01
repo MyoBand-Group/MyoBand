@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Mutilitybond website</title>
@@ -9,6 +11,8 @@
     content="A two-page product website for Mutilitybond, an EMG band prototype. Home has a huge motto with an illustrated hand and live signal lines; Product has cost, animated numbers, a gesture picker, a horizontal roadmap and a team section. White with bright and deep blue, and a color palette panel for trying other colors. Startup landing page, product site.">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  
+  
   <style>
     /* ===== COLOR PALETTE: change the site's colors here ===== */
     :root {
@@ -273,8 +277,9 @@
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav"><a href="#home">Home</a><a href="#product">Product</a> <a href="#development">Development</a>
       <a href="#about">About</a>
-      <i></i><a href="#specs">Specs</a><a
-        href="#technology">Technology</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a></nav>
+      <i></i><a href="#specs">Specs</a><a href="#technology">Technology</a><a href="#roadmap">Roadmap</a><a
+        href="#team">Team</a>
+    </nav>
   </header>
 
   <!-- ==================== HOME PAGE ==================== -->
@@ -320,7 +325,21 @@
         left: 0;
         bottom: calc(.01*var(--H));
         height: calc(.3*var(--H));
-        width: calc(100% - var(--R) - .43*var(--H))
+        width: calc(100% - var(--R) - .3*var(--H))
+      }
+
+      .hand .handvid,
+      .show .hand .handvid {
+        position: static;
+        width: 100%;
+        height: 100%;
+        background: none
+      }
+
+      .hero .hand .handvid {
+        position: static;
+        width: 100%;
+        height: 100%
       }
 
       .hand svg {
@@ -346,7 +365,7 @@
         .hero::before {
           width: 100%;
           top: auto;
-          height: 230px
+          height: 370px
         }
       }
     </style>
@@ -398,7 +417,7 @@
         many devices simply because they lack the ability to press buttons, swipe, or type.
       </p>
       <p class="ex"></p>
-      <canvas data-sig="1" data-auto></canvas>
+      <canvas data-sig="1" gesture="nothing" data-auto></canvas>
     </section>
 
     <style>
@@ -433,17 +452,16 @@
     <section class="band what">
       <div>
         <h2>What is Mutilitybond?</h2>
-        <p>Mutilitybond is a band worn a bit above the wrist. It picks up the small electrical signals that your muscles
+        <p>Mutilitybond is a band worn above the wrist. It picks up the small electrical signals that your muscles
           make when
-          you move your hand or fingers. Then it sends those same signals to an onboard Adaptible AI that categoraizes
-          as
-          diffrent gestures that can be assigned to diffrent actions via the app.
+          you move your hand or fingers. Then it sends those same signals to an onboard Adaptible AI that recognizes the
+          signals
+          as gestures
         </p>
         <p> It allows people with missing hands or fingers to control technology in ways that were previously
           impossible.</p>
       </div>
-      <figure class="media" data-slot="bandModel"><b>Media here</b><span>Animated Blender model of the band</span>
-      </figure>
+      <figure class="media" id="bandModel" aria-label="3D model of the band"></figure>
     </section>
 
     <style>
@@ -539,14 +557,16 @@
       <div>
         <div class="steps">
           <div class="step">
-            <h3>Technology</h3>
-            <p>Our band uses EMG to pick up the small electrical signals muscles make and sends them to a custom PCB which
+            <h3>Brief Technology</h3>
+            <p>Our band uses EMG to pick up the small electrical signals muscles make and sends them to a custom PCB
+              which
               amplifies and removes the noise from the signals before sending them to the microcontroller on the band.
 
             </p>
             <p>The microcontroller is armed with an Adaptible AI that is trained to recognize different gestures even if
               it has
-              never seen them before. This allows for campatibility with hands with different muscle structures for example by congential hand deformities.
+              never seen them before. This allows for campatibility with hands with different muscle structures for
+              example by congential hand deformities.
             </p>
             <p>After that the signals are sent to the used device via a Bluetooth signals.</p>
           </div>
@@ -565,9 +585,10 @@
 
         <div class="step">
           <h3>Technology responds</h3>
-          <p style="max-width: fit-content;" >Our specialized AI makes it possible for a wide spread of users to interact with their devices. Because
+          <p style="max-width: fit-content;">Our specialized AI makes it possible for a wide spread of users to interact
+            with their devices. Because
             our system
-            is made to recognize even unseen gestures, rather than just a set of predefined ones, it even allows for
+            is made to recognize even undefined gestures, rather than just a set of predefined ones, it even allows for
             people with diffrent
             anatomical structure to use the band and app to control their devices.
           </p>
@@ -616,12 +637,13 @@
       }
     </style>
     <section class="band diff">
-      <h2>Our Innovation</h2>
-      <p>Our approach to recognize not predefined gestures sets us apart form already existing solutions.
+      <h2>What are we aiming at?</h2>
+      <h3></h3>
+      <p>
         Companies such as Meta and Mudra have also developed a band capable of directly connecting the hand to diffrent
         devices.
-        But their design relays on gestures the band has been already trained on and is aimed at casual users,
-        witch limits their adaptability and compleatly ignores people with different anatomical structures of the hands.
+        But their design uses predefined gestures and is aimed at the casual user.
+        This limits their adaptability and compleatly ignores people with different anatomical structure of the hand.
       </p>
       <p>
         Meta has openly said that their band can be capble of enebaling poeple with certain hand impairments of fully
@@ -708,7 +730,7 @@
         align-items: center;
         margin-top: 32px;
         padding: clamp(20px, 4vw, 56px);
-        background: var(--box);
+        background: var(--background);
         border-radius: 28px
       }
 
@@ -827,6 +849,57 @@
         border-top: 1px solid var(--line)
       }
 
+      .theadv {
+        display: grid;
+        margin-left: 15vw;
+        margin-right: 15vw;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(28px, 5vw, 80px);
+        margin-top: 74px;
+        margin-bottom: 74px;
+      }
+
+      .theadv .el {
+        height: fit-content;
+        background: var(--box);
+        border-radius: 20px;
+        padding-block: 12px;
+        transition: transform .2s ease-in-out;
+      }
+
+      .theadv .el p {
+        font-size: 20px;
+        margin: 10px;
+      }
+
+      .theadv .el .media {
+        width: 90%;
+        aspect-ratio: 1/1;
+        margin: auto;
+        background: var(--background);
+
+      }
+
+      .theadv .el .hid {
+        display: none;
+      }
+
+      .theadv .el:hover .hid {
+        display: block;
+      }
+
+      .theadv .el:hover {
+        transform: scale(1.1);
+        height: fit-content;
+        z-index: 1;
+      }
+
+      @media(max-width:1500px) {
+        .theadv {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
       @media(max-width:760px) {
         .row {
           grid-template-columns: minmax(0, 1fr)
@@ -835,44 +908,16 @@
         .row.flip>:first-child {
           order: 0
         }
+
+        .theadv {
+          grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
       }
     </style>
     <section id="specs">
       <div class="band" style="padding-bottom:0">
-        <h2>The numbers</h2>
-        <p class="ex" style="margin-top:12px">All numbers and the graph below are examples until we have real
-          measurements.</p>
       </div>
-
-      <div class="band row">
-        <div><b class="n big"><span data-n="95">95</span><small>%</small></b>
-          <h3>AI gesture accuracy</h3>
-          <p>How often the AI recognizes the right gesture. Text here: how it was trained and tested.</p>
-        </div>
-        <div>
-          <h3>Accuracy grows with practice</h3><svg id="chart" role="img"
-            aria-label="Example line graph: accuracy rises from 62% after 1 training session to 95% after 6"></svg>
-          <p class="ex">Example data</p>
-        </div>
-      </div>
-
-      <div class="band row flip">
-        <div><b class="n big"><span data-n="4">4</span></b>
-          <h3>Protection mechanisms on the PCB</h3>
-          <p>They keep the wearer and the electronics safe.</p>
-          <ul class="prot">
-            <li><b>Overcurrent protection.</b> Text here</li>
-            <li><b>Static discharge protection.</b> Text here</li>
-            <li><b>Battery protection.</b> Text here</li>
-            <li><b>Temperature protection.</b> Text here</li>
-          </ul>
-          <p class="ex">Example list</p>
-        </div>
-        <figure class="media" data-slot="pcbPhoto" style="aspect-ratio:1/1"><b>Media here</b><span>Photo or render of
-            the PCB</span></figure>
-      </div>
-
-      <style>
+        <style>
         .gest {
           background: var(--secondary);
           color: var(--background)
@@ -955,167 +1000,84 @@
           </div>
           <div class="show">
             <div class="hand" id="gestHand"></div>
-            <div><canvas data-sig="5" data-auto id="gestSig" aria-label="Signal of the chosen gesture"></canvas></div>
+            <div><canvas data-sig="4" id="gestSig" aria-label="Signal of the chosen gesture"></canvas></div>
           </div>
         </div>
       </div>
 
-      <style>
-        .lat {
-          background: var(--box)
-        }
-
-        .lat .n {
-          color: var(--secondary)
-        }
-
-        .batt {
-          display: flex;
-          align-items: center;
-          max-width: 460px
-        }
-
-        .batt div {
-          flex: 1;
-          height: clamp(130px, 17vw, 200px);
-          padding: 12px;
-          border: 8px solid var(--text);
-          border-radius: 30px
-        }
-
-        .batt i {
-          display: block;
-          height: 100%;
-          width: 100%;
-          border-radius: 12px;
-          background: var(--main);
-          transform-origin: left;
-          animation: charge 4s ease-in-out infinite alternate
-        }
-
-        .batt::after {
-          content: "";
-          width: 16px;
-          height: 64px;
-          background: var(--text);
-          border-radius: 0 10px 10px 0
-        }
-
-        @keyframes charge {
-          from {
-            transform: scaleX(.18)
-          }
-
-          to {
-            transform: none
-          }
-        }
-
-        .pow {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 12px 40px;
-          margin-top: 20px
-        }
-
-        .pow b {
-          display: block;
-          font-size: 30px
-        }
-      </style>
-      <div class="band row lat">
-        <div><b class="n big"><span data-n="50">50</span><small> ms</small></b></div>
-        <div>
-          <h3>Latency</h3>
-          <p>The time between your movement and the response. Text here: why this matters for the person wearing it.</p>
+      <div class="theadv">
+        <div class="el">
+          <div class="media"></div>
+          <h1>Safety</h1>
+          <p></p>
+          <p class="hid">The custom PCB includes two diffrent protection mechanisums. Because statick electricity from
+            your feet rubbing againts the carpet can reach upto 2500V a band thats constatly siting on that static build
+            up can get fried forom one discharge. Thats why we have protection mechanisums againt static electricity. We
+            also have protectio againt to much electricity entering the body ensuring the safty of people with pace
+            makers. </p>
         </div>
+        <div class="el">
+          <div class="media"></div>
+          <h1>Six sensors</h1>
+          <p></p>
+          <p class="hid">The Six sensors ensure that our Ai has enuogh data to recognize gestures from the EMG signals
+          </p>
+        </div>
+        <div class="el" style="background: var(--secondary); color: var(--background)">
+          <div class="media"></div>
+          <h1>Our Inovation</h1>
+          <p>Recognishon AI</p>
+          <p class="hid">Our AI is built to recognize and differentiate between each signal categorizing them as
+            gestures. These gestures can the be assign to diffrent functions via the App</p>
+        </div>
+        <div class="el">
+          <div class="media"></div>
+          <h1>Customization</h1>
+          <p></p>
+          <p class="hid"> Our mutility bond app allows full customization of every jesture and allows insertion of new
+            ones. </p>
+          <p class="hid">The app also provides the opportunity for people with amputations or other hand defformeties to
+            make their own comfortable gestures to interact with technology</p>
+        </div>
+        <div class="el">
+          <div class="media"></div>
+          <h1>Fast</h1>
+          <p></p>
+          <p class="hid"> We have tested the speed of our product trough the current prototypes and have calculated the
+            exact latency of the band - 50ms</p>
+        </div>
+        <div class="el">
+          <div class="media"></div>
+          <h1>Denoising</h1>
+          <p></p>
+          <p class="hid">We have built a custom PCB witch removes noise effectivly from the EMG signals and makes them
+            readable. It includes IN-Amp, several filters and more. </p>
+        </div>
+
       </div>
-      <div class="band row flip">
-        <div><b class="n big"><span data-n="12">12</span><small> hours</small></b>
-          <h3>Battery life</h3>
-          <p>Text here: how long a normal day of use lasts.</p>
-          <div class="pow"><span><b class="big"><span data-n="40">40</span> mW</b>Power consumption</span><span><b
-                class="big"><span data-n="90">90</span> min</b>Full charge</span></div>
-        </div>
-        <div class="batt" role="img" aria-label="Battery charging">
-          <div><i></i></div>
-        </div>
-      </div>
-    </section>
+      <!-- other are licke comfortable, fast, poworful denoising-->
 
-    <style>
-      .tech {
-        background: var(--secondary);
-        color: var(--background)
-      }
 
-      .tech .big {
-        font-size: clamp(28px, 4.2vw, 60px);
-        max-width: 20ch
-      }
 
-      .tech h2 {
-        font-size: clamp(21px, 2vw, 27px)
-      }
+    
 
-      .chain {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: clamp(18px, 3vw, 40px);
-        margin: clamp(32px, 4vw, 56px) 0
-      }
 
-      .chain div {
-        border-top: 3px solid var(--background);
-        padding-top: 16px
-      }
-
-      .chain p {
-        margin-top: 8px
-      }
-
-      @media(max-width:760px) {
-        .chain {
-          grid-template-columns: repeat(2, minmax(0, 1fr))
-        }
-      }
-    </style>
-    <section class="band tech" id="technology">
-      <h2>Technology</h2>
-      <p class="big">From a pulse in your arm to a command, in four steps.</p>
-      <div class="chain">
-        <div>
-          <h3>Sensors</h3>
-          <p>Pick up the EMG signal. Text here.</p>
-        </div>
-        <div>
-          <h3>PCB</h3>
-          <p>Cleans and digitizes it. Text here.</p>
-        </div>
-        <div>
-          <h3>AI</h3>
-          <p>Recognizes the gesture. Text here.</p>
-        </div>
-        <div>
-          <h3>App</h3>
-          <p>Turns it into an action. Text here.</p>
-        </div>
-      </div>
-      <figure class="media" data-slot="pcbVideo" style="aspect-ratio:21/9"><b>Media here</b><span>Blender video of the
-          PCB</span></figure>
     </section>
 
     
 
 
- 
+
+
+
   </main>
 
   <main class="view" id="development" hidden>
 
-<style>
+    <style>
       .road {
-        padding-right: 0
+        padding-right: 0;
+        padding-left:0;
       }
 
       .rh {
@@ -1136,10 +1098,11 @@
       .line {
         display: flex;
         gap: 0;
+        width: 100vw;
         margin-top: 36px;
         padding-bottom: 20px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory
+        overflow-x:scroll;
+        scroll-snap-type: x mandatory 
       }
 
       .line article {
@@ -1156,7 +1119,7 @@
         padding-left: 16px;
         background: var(--c);
         color: var(--k);
-        font-weight: 700
+        font-weight: 700;
       }
 
       .line article:first-child .bar {
@@ -1181,17 +1144,17 @@
     <section class="band road" id="roadmap">
       <div class="rh">
         <h2>Our journey</h2>
-        <div><button class="btn" id="prev" aria-label="Previous stage">←</button> <button class="btn" id="next"
+        <div><button class="btn" .id="prev" aria-label="Previous stage">←</button> <button class="btn" id="next"
             aria-label="Next stage">→</button></div>
       </div>
       <div class="line" id="line" tabindex="0" aria-label="Roadmap timeline"></div>
     </section>
 
-  
+
   </main>
 
   <main class="view" id="about" hidden>
-       <style>
+    <style>
       .team {
         background: var(--box)
       }
@@ -1318,7 +1281,8 @@
   </style>
   <footer class="band" style="padding-bottom:88px">
     <p class="big logo">Mutilitybond</p>
-    <nav aria-label="Footer"><a href="#home">Home</a><a href="#product">Product</a> <a href="#development">Development</a> <a href="#about">About</a> <a href="#specs">Specs</a><a
+    <nav aria-label="Footer"><a href="#home">Home</a><a href="#product">Product</a> <a
+        href="#development">Development</a> <a href="#about">About</a> <a href="#specs">Specs</a><a
         href="#technology">Technology</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a></nav>
     <p>Mutilitybond is an early-stage R&amp;D prototype developed for the Conrad Challenge and is not yet FDA-cleared
       for clinical use.</p>
